@@ -1,0 +1,3 @@
+# name<TAB>ssh_destination<TAB>ssh_port<TAB>key_file
+gpu-a	gpuadmin@gpu-a.example.org	22	id_ed25519_teamgpu
+gpu-b	gpuadmin@gpu-b.example.org	22	id_ed25519_teamgpu

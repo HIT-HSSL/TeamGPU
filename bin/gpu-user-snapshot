@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+printf '__GPU_INVENTORY__\n'
+nvidia-smi --query-gpu=uuid,index,name --format=csv,noheader,nounits
+printf '__GPU_PROCESSES__\n'
+nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv,noheader,nounits 2>/dev/null |
+while IFS=',' read -r uuid pid memory_mib; do
+  uuid=$(printf '%s' "$uuid" | xargs)
+  pid=$(printf '%s' "$pid" | xargs)
+  memory_mib=$(printf '%s' "$memory_mib" | xargs)
+  username=$( (ps -o user:64= -p "$pid" || true) | awk 'NR == 1 {print $1}')
+  printf '%s,%s,%s,%s\n' "$uuid" "$pid" "${username:-unknown}" "$memory_mib"
+done

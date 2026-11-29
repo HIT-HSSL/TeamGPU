@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: TeamGPU
+    orgId: 1
+    folder: TeamGPU
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 60
+    options:
+      path: ${TEAMGPU_HOME}/config/grafana/dashboards

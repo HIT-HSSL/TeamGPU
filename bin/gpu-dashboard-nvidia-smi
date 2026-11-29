@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+original="${SSH_ORIGINAL_COMMAND:-}"
+case "$original" in
+  .local/bin/gpu-user-snapshot)
+    exec "$HOME/.local/bin/gpu-user-snapshot"
+    ;;
+  nvidia-smi|nvidia-smi\ *) ;;
+  *) exit 126 ;;
+esac
+
+case "$original" in
+  *[!A-Za-z0-9_.,=:/+%\ -]*) exit 126 ;;
+esac
+
+read -r -a args <<<"$original"
+exec /usr/bin/nvidia-smi "${args[@]:1}"
